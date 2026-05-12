@@ -1,0 +1,795 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>M&M Barber — Angleur, Liège</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Archivo+Black&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400;1,9..144,500&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0a0a;
+    --bg-2:#111111;
+    --bg-3:#161616;
+    --bg-card:#141414;
+    --line:#1f1f1f;
+    --line-2:#262626;
+    --fg:#ffffff;
+    --fg-dim:#a3a3a3;
+    --fg-mute:#6a6a6a;
+    --accent:#EDE7DC;
+    --accent-ink:#0a0a0a;
+    --pole-red:#C8323C;
+    --pole-blue:#1E4F7C;
+    --r-lg:32px;
+    --r-md:22px;
+    --r-sm:14px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  html,body{background:var(--bg);color:var(--fg);font-family:"Archivo",system-ui,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.5}
+  body{overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+
+  .mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-weight:500}
+  .serif{font-family:"Fraunces",serif;font-weight:400}
+
+  /* ------------ NAV ------------ */
+  .nav{
+    position:fixed;top:18px;left:18px;right:18px;z-index:50;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:10px 14px 10px 10px;
+    background:rgba(14,14,14,0.72);
+    border:1px solid rgba(255,255,255,0.07);
+    border-radius:999px;
+    backdrop-filter:blur(14px) saturate(1.2);
+    -webkit-backdrop-filter:blur(14px) saturate(1.2);
+  }
+  .nav .brand{
+    display:flex;align-items:center;gap:12px;
+    font-family:"Archivo",sans-serif;font-weight:700;letter-spacing:-0.01em;font-size:15px;
+  }
+  .nav .brand .logo{
+    width:54px;height:54px;border-radius:999px;overflow:hidden;
+    background:#000;display:block;flex-shrink:0;
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,0.08);
+  }
+  .nav .brand .logo img{width:100%;height:100%;object-fit:cover}
+  .nav .brand .word{display:none}
+  .nav .links{display:flex;gap:6px}
+  .nav .links a{
+    color:var(--fg-dim);
+    font-size:13px;font-weight:500;letter-spacing:0;
+    padding:8px 14px;border-radius:999px;
+    transition:color .2s, background .2s;
+  }
+  .nav .links a:hover{color:var(--fg);background:rgba(255,255,255,0.05)}
+  .nav .cta{
+    font-size:13px;font-weight:600;
+    padding:10px 18px;background:var(--accent);color:var(--accent-ink);
+    border-radius:999px;
+    transition:transform .2s, background .2s;
+    display:inline-flex;align-items:center;gap:8px;
+  }
+  .nav .cta:hover{background:#fff;transform:translateY(-1px)}
+  .nav .cta .dot{width:6px;height:6px;border-radius:50%;background:var(--pole-red);display:inline-block;animation:pulse 1.8s ease-in-out infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+
+  @media (max-width:760px){
+    .nav{top:10px;left:10px;right:10px;padding:8px 10px 8px 8px}
+    .nav .links{display:none}
+    .nav .cta{padding:9px 14px;font-size:12px}
+  }
+
+  /* ------------ HERO ------------ */
+  .hero{
+    position:relative;min-height:100vh;width:100%;
+    display:flex;flex-direction:column;justify-content:flex-end;
+    padding:120px 36px 56px;
+    overflow:hidden;
+    isolation:isolate;
+  }
+  .hero .bg{
+    position:absolute;inset:0;z-index:-2;
+    background-image:url("assets/mmhero.png");
+    background-size:cover;background-position:center 35%;
+    transform:scale(1.05);
+    filter:grayscale(20%) contrast(1.05);
+  }
+  .hero .overlay{
+    position:absolute;inset:0;z-index:-1;
+    background:
+      linear-gradient(180deg, rgba(10,10,10,0.55) 0%, rgba(10,10,10,0.45) 35%, rgba(10,10,10,0.95) 100%),
+      radial-gradient(60% 80% at 50% 50%, rgba(0,0,0,0) 0%, rgba(0,0,0,0.45) 100%);
+  }
+
+  .hero .tag-row{
+    display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+    font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:0.18em;text-transform:uppercase;
+    color:var(--fg-dim);
+    margin-bottom:32px;
+  }
+  .hero .tag-row .pill{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:7px 12px;border:1px solid rgba(255,255,255,0.14);border-radius:999px;
+    background:rgba(255,255,255,0.04);
+  }
+  .hero .tag-row .pole{
+    width:8px;height:8px;border-radius:50%;
+    background:conic-gradient(var(--pole-red) 0 33%, #fff 33% 66%, var(--pole-blue) 66% 100%);
+  }
+
+  .hero h1{
+    font-family:"Archivo Black",sans-serif;font-weight:900;
+    font-size:clamp(72px,15vw,260px);
+    line-height:0.82;letter-spacing:-0.045em;
+    text-transform:uppercase;
+    margin-bottom:32px;
+  }
+  .hero h1 .amp{
+    font-family:"Archivo Black",sans-serif;font-style:normal;font-weight:900;
+    color:var(--accent);display:inline-block;
+    letter-spacing:-0.045em;
+  }
+  .hero h1 .stroke{-webkit-text-stroke:1.5px var(--fg);color:transparent}
+
+  .hero .meta{
+    display:grid;grid-template-columns:1fr auto;align-items:end;gap:32px;
+    padding-top:24px;
+    border-top:1px solid rgba(255,255,255,0.1);
+  }
+  .hero .tagline{
+    font-size:clamp(16px,1.5vw,20px);max-width:520px;color:#e5e5e5;font-weight:400;line-height:1.5;
+  }
+  .hero .tagline .it{font-family:"Fraunces",serif;font-style:italic;font-weight:400;color:var(--accent)}
+  .hero .hero-cta{
+    display:inline-flex;align-items:center;gap:12px;
+    background:var(--accent);color:var(--accent-ink);
+    padding:18px 26px;border-radius:999px;
+    font-family:"Archivo",sans-serif;font-weight:700;font-size:15px;letter-spacing:0;
+    transition:transform .2s, background .2s;
+    white-space:nowrap;
+  }
+  .hero .hero-cta:hover{transform:translateY(-2px);background:#fff}
+  .hero .hero-cta .arr{
+    width:32px;height:32px;border-radius:50%;background:var(--accent-ink);color:var(--accent);
+    display:inline-flex;align-items:center;justify-content:center;
+  }
+  .hero .hero-cta .arr svg{width:14px;height:14px}
+
+  @media (max-width:760px){
+    .hero{padding:130px 22px 48px}
+    .hero .meta{grid-template-columns:1fr;gap:22px;align-items:start}
+    .hero .hero-cta{justify-content:space-between;width:100%}
+  }
+
+  /* ------------ SECTION CHROME ------------ */
+  section{padding:160px 36px;position:relative}
+  @media (max-width:760px){section{padding:100px 22px}}
+
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:10px;
+    font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:0.22em;text-transform:uppercase;
+    color:var(--fg-dim);
+    padding:7px 14px;border:1px solid rgba(255,255,255,0.12);border-radius:999px;
+    background:rgba(255,255,255,0.02);
+  }
+  .eyebrow .pole{
+    width:6px;height:6px;border-radius:50%;
+    background:conic-gradient(var(--pole-red) 0 33%, #fff 33% 66%, var(--pole-blue) 66% 100%);
+  }
+  .section-title{
+    font-family:"Archivo Black",sans-serif;font-weight:900;
+    font-size:clamp(48px,7.5vw,108px);line-height:0.88;letter-spacing:-0.04em;
+    text-transform:uppercase;
+    margin-top:24px;
+  }
+  .section-title .it{
+    font-family:"Fraunces",serif;font-weight:400;font-style:italic;
+    color:var(--fg-dim);letter-spacing:-0.025em;
+  }
+
+  /* ------------ SERVICES (luxury menu) ------------ */
+  .services .head{
+    display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:end;
+    margin-bottom:96px;max-width:1400px;
+  }
+  .services .head .intro{
+    font-family:"Fraunces",serif;font-weight:400;font-size:clamp(18px,1.6vw,22px);line-height:1.5;color:#cfcfcf;
+    max-width:480px;justify-self:end;
+  }
+  @media (max-width:860px){
+    .services .head{grid-template-columns:1fr;gap:28px;margin-bottom:56px}
+    .services .head .intro{justify-self:start}
+  }
+
+  .svc-list{
+    max-width:1400px;
+    border-top:1px solid var(--line-2);
+  }
+  .svc-row{
+    display:grid;
+    grid-template-columns:80px minmax(0,1fr) auto;
+    align-items:center;
+    gap:40px;
+    padding:34px 8px;
+    border-bottom:1px solid var(--line-2);
+    position:relative;
+    transition:padding-left .4s cubic-bezier(.2,.7,.2,1);
+    cursor:pointer;
+  }
+  .svc-row:hover{padding-left:28px}
+  .svc-row::before{
+    content:"";position:absolute;left:0;top:50%;transform:translateY(-50%) scaleY(0);
+    width:3px;height:60%;background:var(--accent);transform-origin:center;
+    transition:transform .4s cubic-bezier(.2,.7,.2,1);
+  }
+  .svc-row:hover::before{transform:translateY(-50%) scaleY(1)}
+
+  .svc-idx{
+    font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:0.18em;color:var(--fg-mute);
+  }
+  .svc-name{
+    font-family:"Archivo Black",sans-serif;text-transform:uppercase;letter-spacing:-0.035em;line-height:1;
+    font-size:clamp(34px,5.2vw,68px);
+  }
+  .svc-name .it{
+    font-family:"Fraunces",serif;font-style:italic;font-weight:400;
+    color:var(--accent);letter-spacing:-0.03em;
+  }
+  .svc-name .sub{
+    display:block;
+    font-family:"Fraunces",serif;font-style:italic;font-weight:400;
+    font-size:14px;color:var(--fg-mute);letter-spacing:0;text-transform:none;
+    margin-top:10px;
+  }
+  .svc-price{
+    display:flex;flex-direction:column;gap:8px;align-items:flex-end;text-align:right;white-space:nowrap;
+  }
+  .svc-price .num{
+    font-family:"Archivo",sans-serif;font-weight:800;font-size:clamp(36px,4.4vw,56px);letter-spacing:-0.04em;line-height:0.95;
+  }
+  .svc-price .num .eur{font-family:"Fraunces",serif;font-style:italic;font-weight:400;color:var(--fg-dim);margin-left:4px}
+  .svc-price .duration{
+    font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:var(--fg-mute);
+  }
+
+  @media (max-width:760px){
+    .svc-row{grid-template-columns:44px 1fr;gap:14px;padding:24px 4px}
+    .svc-row:hover{padding-left:14px}
+    .svc-price{grid-column:1 / -1;flex-direction:row;justify-content:space-between;align-items:baseline;text-align:left;padding-top:4px}
+    .svc-name{font-size:36px}
+    .svc-name .sub{font-size:13px;margin-top:6px}
+  }
+
+  /* ------------ GALLERY (editorial asymmetric) ------------ */
+  .gallery{padding-top:120px}
+  .gallery .head{
+    display:grid;grid-template-columns:auto 1fr auto;gap:48px;align-items:end;
+    margin-bottom:80px;
+  }
+  .gallery .head .right{text-align:right;align-self:end;max-width:280px}
+  .gallery .head .right p{
+    font-family:"Fraunces",serif;font-size:17px;color:#cfcfcf;line-height:1.5;
+  }
+  @media (max-width:860px){
+    .gallery .head{grid-template-columns:1fr;gap:18px;text-align:left;margin-bottom:48px}
+    .gallery .head .right{text-align:left;max-width:none}
+  }
+
+  .gal-stage{
+    position:relative;
+    display:grid;grid-template-columns:repeat(12,1fr);gap:24px;
+    align-items:start;
+  }
+  .gal-card{
+    position:relative;overflow:hidden;background:#0d0d0d;
+    border-radius:var(--r-lg);
+    border:1px solid var(--line-2);
+  }
+  .gal-card img{
+    width:100%;height:100%;object-fit:cover;display:block;
+    transition:transform 1s cubic-bezier(.2,.7,.2,1);
+  }
+  .gal-card:hover img{transform:scale(1.04)}
+  .gal-card .badge{
+    position:absolute;top:18px;left:18px;
+    display:inline-flex;align-items:center;gap:8px;
+    padding:8px 14px;border-radius:999px;
+    background:rgba(10,10,10,0.65);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    border:1px solid rgba(255,255,255,0.12);
+    font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#fff;
+  }
+  .gal-card .badge .pole{
+    width:6px;height:6px;border-radius:50%;
+    background:conic-gradient(var(--pole-red) 0 33%, #fff 33% 66%, var(--pole-blue) 66% 100%);
+  }
+  .gal-card .caption{
+    position:absolute;left:0;right:0;bottom:0;
+    padding:24px 22px 22px;
+    background:linear-gradient(to top, rgba(10,10,10,0.88), rgba(10,10,10,0));
+    display:flex;justify-content:space-between;align-items:flex-end;gap:12px;
+  }
+  .gal-card .caption .ttl{
+    font-family:"Fraunces",serif;font-style:italic;font-weight:400;font-size:22px;letter-spacing:-0.01em;color:#fff;
+  }
+  .gal-card .caption .meta{
+    font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#bdbdbd;
+  }
+
+  .gal-a{grid-column:1/8;aspect-ratio:5/4;}
+  .gal-b{grid-column:8/13;aspect-ratio:4/5;margin-top:80px}
+  .gal-c{grid-column:3/10;aspect-ratio:16/10;margin-top:-60px;z-index:1}
+
+  .gal-flag{
+    position:absolute;
+    top:46%;left:6%;
+    transform:rotate(-6deg);
+    display:inline-flex;align-items:center;gap:12px;
+    padding:14px 22px;border-radius:999px;
+    background:var(--accent);color:var(--accent-ink);
+    font-family:"Fraunces",serif;font-style:italic;font-size:20px;font-weight:500;
+    box-shadow:0 20px 60px rgba(0,0,0,0.4);
+    z-index:2;pointer-events:none;
+  }
+  .gal-flag .pole{
+    width:18px;height:18px;border-radius:50%;
+    background:conic-gradient(var(--pole-red) 0 33%, #fff 33% 66%, var(--pole-blue) 66% 100%);
+  }
+
+  @media (max-width:900px){
+    .gal-stage{grid-template-columns:1fr;gap:18px}
+    .gal-a,.gal-b,.gal-c{grid-column:1/-1;margin-top:0}
+    .gal-a{aspect-ratio:4/3}
+    .gal-b{aspect-ratio:3/4}
+    .gal-c{aspect-ratio:16/10}
+    .gal-flag{position:relative;top:auto;left:auto;transform:none;align-self:flex-start;margin:-4px 0 12px}
+  }
+
+  /* ------------ STUDIO MARQUEE (mood band) ------------ */
+  .mood{
+    padding:40px 0;
+    border-top:1px solid var(--line-2);border-bottom:1px solid var(--line-2);
+    overflow:hidden;
+  }
+  .mood .track{
+    display:flex;gap:60px;
+    animation:scroll 45s linear infinite;
+    white-space:nowrap;
+    flex-shrink:0;
+  }
+  .mood .track span{
+    font-family:"Archivo Black",sans-serif;font-size:clamp(40px,5vw,72px);
+    letter-spacing:-0.035em;text-transform:uppercase;
+    display:inline-flex;align-items:center;gap:60px;color:var(--fg);
+  }
+  .mood .track span.outline{
+    color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,0.4);
+  }
+  .mood .track span.it{
+    font-family:"Fraunces",serif;font-style:italic;font-weight:400;letter-spacing:-0.02em;color:var(--accent);
+  }
+  .mood .track .pole{
+    width:18px;height:18px;border-radius:50%;
+    background:conic-gradient(var(--pole-red) 0 33%, #fff 33% 66%, var(--pole-blue) 66% 100%);
+    flex-shrink:0;
+  }
+  @keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+  /* ------------ CONTACT (rounded organic) ------------ */
+  .contact{padding-top:160px}
+  .contact .wrap{
+    position:relative;
+    border-radius:var(--r-lg);
+    background:linear-gradient(180deg, #161616 0%, #0e0e0e 100%);
+    border:1px solid var(--line-2);
+    padding:64px 64px 48px;
+    overflow:hidden;
+  }
+  .contact .wrap::before{
+    content:"";position:absolute;width:560px;height:560px;border-radius:50%;
+    background:radial-gradient(closest-side, rgba(237,231,220,0.06), transparent 70%);
+    top:-220px;right:-180px;pointer-events:none;
+  }
+  .contact .wrap::after{
+    content:"";position:absolute;width:380px;height:380px;border-radius:50%;
+    background:radial-gradient(closest-side, rgba(200,50,60,0.06), transparent 70%);
+    bottom:-160px;left:-120px;pointer-events:none;
+  }
+
+  .contact .head{
+    display:grid;grid-template-columns:1fr auto;gap:32px;align-items:end;
+    margin-bottom:64px;position:relative;
+  }
+  .contact .head .right{
+    align-self:end;text-align:right;
+    font-family:"Fraunces",serif;font-style:italic;font-size:18px;color:#cfcfcf;max-width:280px;
+  }
+
+  .contact .grid{
+    display:grid;grid-template-columns:1.05fr 0.95fr;gap:48px;align-items:stretch;position:relative;
+  }
+  @media (max-width:960px){
+    .contact .wrap{padding:36px 24px 28px}
+    .contact .head{grid-template-columns:1fr;gap:16px}
+    .contact .head .right{text-align:left;max-width:none}
+    .contact .grid{grid-template-columns:1fr;gap:24px}
+  }
+
+  .info-card{
+    background:#101010;border:1px solid var(--line-2);
+    border-radius:var(--r-md);
+    padding:36px 36px 32px;
+    display:flex;flex-direction:column;gap:28px;
+    position:relative;overflow:hidden;
+  }
+  .info-card .pole-strip{
+    position:absolute;top:0;right:36px;width:6px;height:64px;
+    background:repeating-linear-gradient(
+      45deg,
+      var(--pole-red) 0 8px,
+      #fff 8px 16px,
+      var(--pole-blue) 16px 24px
+    );
+    border-radius:0 0 4px 4px;
+  }
+  .info-card .super{
+    font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:var(--fg-mute);
+  }
+  .info-card h3{
+    font-family:"Archivo Black",sans-serif;font-size:clamp(36px,4vw,56px);line-height:0.95;letter-spacing:-0.035em;text-transform:uppercase;
+  }
+  .info-card h3 .it{
+    font-family:"Fraunces",serif;font-style:italic;font-weight:400;color:var(--fg-dim);letter-spacing:-0.02em;
+  }
+  .info-card .lead{font-family:"Fraunces",serif;font-size:17px;color:#cfcfcf;line-height:1.55;max-width:380px}
+
+  .info-rows{
+    display:grid;grid-template-columns:1fr 1fr;gap:24px;
+    border-top:1px solid var(--line-2);padding-top:28px;margin-top:auto;
+  }
+  .info-rows .row .k{
+    font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:var(--fg-mute);
+    margin-bottom:8px;
+  }
+  .info-rows .row .v{
+    font-family:"Archivo",sans-serif;font-weight:700;font-size:18px;letter-spacing:-0.01em;line-height:1.3;
+  }
+  @media (max-width:560px){.info-rows{grid-template-columns:1fr;gap:18px}}
+
+  .book-card{
+    background:var(--accent);color:var(--accent-ink);
+    border-radius:var(--r-md);
+    padding:36px;
+    display:flex;flex-direction:column;gap:24px;
+    position:relative;overflow:hidden;
+  }
+  .book-card::before{
+    content:"";position:absolute;width:280px;height:280px;border-radius:50%;
+    background:radial-gradient(closest-side, rgba(10,10,10,0.05), transparent 70%);
+    top:-100px;right:-80px;
+  }
+  .book-card .super{
+    font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:rgba(10,10,10,0.55);
+  }
+  .book-card h3{
+    font-family:"Archivo Black",sans-serif;font-size:clamp(32px,3.6vw,48px);line-height:0.95;letter-spacing:-0.035em;text-transform:uppercase;
+  }
+  .book-card h3 .it{
+    font-family:"Fraunces",serif;font-style:italic;font-weight:400;color:rgba(10,10,10,0.6);letter-spacing:-0.02em;
+  }
+
+  .hours{display:flex;flex-direction:column}
+  .hours .h-row{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:11px 0;border-bottom:1px solid rgba(10,10,10,0.12);
+    font-family:"Archivo",sans-serif;font-weight:500;font-size:14px;
+  }
+  .hours .h-row .day{color:rgba(10,10,10,0.85)}
+  .hours .h-row .time{color:rgba(10,10,10,0.7);font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:0.05em}
+  .hours .h-row.closed .time{color:rgba(10,10,10,0.35)}
+  .hours .h-row.today{
+    margin:0 -10px;padding:11px 12px;background:rgba(10,10,10,0.06);border-radius:999px;border-bottom:none;
+  }
+  .hours .h-row.today .day{font-weight:700}
+  .hours .h-row.today .time{color:var(--pole-red);font-weight:700}
+  .hours .h-row.today .day::after{content:" · Aujourd'hui";font-family:"Fraunces",serif;font-style:italic;font-weight:400;color:rgba(10,10,10,0.55);font-size:13px;margin-left:6px}
+
+  .book-card .book-btn{
+    margin-top:auto;
+    display:flex;align-items:center;justify-content:space-between;gap:16px;
+    background:var(--accent-ink);color:var(--accent);
+    padding:20px 24px;border-radius:999px;
+    font-family:"Archivo",sans-serif;font-weight:700;font-size:15px;
+    transition:transform .2s, background .2s;
+    position:relative;z-index:1;
+  }
+  .book-card .book-btn:hover{transform:translateY(-2px);background:#000}
+  .book-card .book-btn .arr{
+    width:36px;height:36px;border-radius:50%;background:var(--accent);color:var(--accent-ink);
+    display:inline-flex;align-items:center;justify-content:center;
+  }
+  .book-card .book-btn .arr svg{width:14px;height:14px}
+
+  /* ------------ FOOTER ------------ */
+  footer{
+    padding:48px 36px 56px;
+    display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;
+    border-top:1px solid var(--line-2);
+  }
+  footer .brand-mini{
+    display:flex;align-items:center;gap:12px;
+  }
+  footer .brand-mini .logo{
+    width:36px;height:36px;border-radius:50%;overflow:hidden;background:#000;flex-shrink:0;
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,0.06);
+  }
+  footer .brand-mini .logo img{width:100%;height:100%;object-fit:cover}
+  footer .brand-mini .name{font-family:"Archivo",sans-serif;font-weight:700;letter-spacing:-0.01em;font-size:15px}
+  footer .meta{
+    font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:var(--fg-mute);
+    display:flex;gap:24px;flex-wrap:wrap;
+  }
+
+  /* ------------ REVEAL ------------ */
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:translateY(0)}
+  .reveal-stagger > *{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1)}
+  .reveal-stagger.in > *{opacity:1;transform:translateY(0)}
+  .reveal-stagger.in > *:nth-child(1){transition-delay:.05s}
+  .reveal-stagger.in > *:nth-child(2){transition-delay:.13s}
+  .reveal-stagger.in > *:nth-child(3){transition-delay:.21s}
+  .reveal-stagger.in > *:nth-child(4){transition-delay:.29s}
+  .reveal-stagger.in > *:nth-child(5){transition-delay:.37s}
+
+  .hero h1, .hero .tag-row, .hero .meta{
+    opacity:0;transform:translateY(28px);
+    animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards;
+  }
+  .hero .tag-row{animation-delay:.1s}
+  .hero h1{animation-delay:.2s}
+  .hero .meta{animation-delay:.45s}
+  @keyframes rise{to{opacity:1;transform:translateY(0)}}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a href="#top" class="brand">
+    <span class="logo"><img src="assets/logo.png" alt="M&M Barber logo" /></span>
+    <span class="word">M&amp;M Barber</span>
+  </a>
+  <div class="links">
+    <a href="#services">Services</a>
+    <a href="#work">Notre travail</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <a href="#contact" class="cta"><span class="dot"></span> Rendez-vous</a>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header id="top" class="hero">
+  <div class="bg"></div>
+  <div class="overlay"></div>
+
+  <div class="tag-row">
+    <span class="pill"><span class="pole"></span> Rue Vaudrée 247</span>
+    <span class="pill">4031 Angleur, Liège</span>
+    <span class="pill">Est. Belgique</span>
+  </div>
+
+  <h1>
+    M<span class="amp">&amp;</span>M<br/>
+    <span class="stroke">Barber.</span>
+  </h1>
+
+  <div class="meta">
+    <p class="tagline">Votre <span class="it">barbershop</span> à Angleur, Liège. Coupes nettes, fondu propre, barbe ciselée — un studio dédié au geste et à la finition.</p>
+    <a href="#contact" class="hero-cta">
+      Prendre rendez-vous
+      <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span>
+    </a>
+  </div>
+</header>
+
+<!-- ============ SERVICES ============ -->
+<section id="services" class="services">
+  <div class="head reveal">
+    <div>
+      <span class="eyebrow"><span class="pole"></span> 01 — Services</span>
+      <h2 class="section-title">Le <span class="it">menu</span><br/>du studio.</h2>
+    </div>
+    <p class="intro">Tarifs fixes. Sans surprise. Chaque prestation est livrée avec lavage, finition au rasoir et le temps qu'il faut pour bien faire les choses.</p>
+  </div>
+
+  <div class="svc-list reveal-stagger">
+    <a href="#contact" class="svc-row">
+      <div class="svc-idx">N° 01</div>
+      <div class="svc-name">Coupe adulte<span class="sub">Ciseaux ou tondeuse · shampooing · finition rasoir.</span></div>
+      <div class="svc-price">
+        <div class="num">18<span class="eur">€</span></div>
+        <div class="duration">~ 30 min</div>
+      </div>
+    </a>
+
+    <a href="#contact" class="svc-row">
+      <div class="svc-idx">N° 02</div>
+      <div class="svc-name">Barbe<span class="sub">Taille, contour au rasoir, serviette chaude, baume.</span></div>
+      <div class="svc-price">
+        <div class="num">15<span class="eur">€</span></div>
+        <div class="duration">~ 20 min</div>
+      </div>
+    </a>
+
+    <a href="#contact" class="svc-row">
+      <div class="svc-idx">N° 03</div>
+      <div class="svc-name">Coupe <span class="it">&amp;</span> barbe<span class="sub">L'expérience signature. Coupe, barbe au rasoir, soin chaud.</span></div>
+      <div class="svc-price">
+        <div class="num">28<span class="eur">€</span></div>
+        <div class="duration">~ 50 min</div>
+      </div>
+    </a>
+
+    <a href="#contact" class="svc-row">
+      <div class="svc-idx">N° 04</div>
+      <div class="svc-name">Coupe enfant<span class="sub">Moins de 12 ans · le rituel sans la pression.</span></div>
+      <div class="svc-price">
+        <div class="num">15<span class="eur">€</span></div>
+        <div class="duration">~ 25 min</div>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- ============ MOOD MARQUEE ============ -->
+<div class="mood" aria-hidden="true">
+  <div class="track">
+    <span>Fade</span><span class="pole"></span>
+    <span class="outline">Taper</span><span class="pole"></span>
+    <span class="it">Barbe au rasoir</span><span class="pole"></span>
+    <span>Coupe classique</span><span class="pole"></span>
+    <span class="outline">Hot Towel</span><span class="pole"></span>
+    <span class="it">Design Lines</span><span class="pole"></span>
+    <span>Kids Cut</span><span class="pole"></span>
+    <span class="outline">Walk-ins</span><span class="pole"></span>
+
+    <span>Fade</span><span class="pole"></span>
+    <span class="outline">Taper</span><span class="pole"></span>
+    <span class="it">Barbe au rasoir</span><span class="pole"></span>
+    <span>Coupe classique</span><span class="pole"></span>
+    <span class="outline">Hot Towel</span><span class="pole"></span>
+    <span class="it">Design Lines</span><span class="pole"></span>
+    <span>Kids Cut</span><span class="pole"></span>
+    <span class="outline">Walk-ins</span><span class="pole"></span>
+  </div>
+</div>
+
+<!-- ============ GALLERY ============ -->
+<section id="work" class="gallery">
+  <div class="head reveal">
+    <div>
+      <span class="eyebrow"><span class="pole"></span> 02 — Notre travail</span>
+      <h2 class="section-title">Coupes<br/><span class="it">signature.</span></h2>
+    </div>
+    <div></div>
+    <div class="right">
+      <p>Sélection 2025. Chaque coupe pensée pour la matière du cheveu et la forme du visage — pas un copier-coller.</p>
+    </div>
+  </div>
+
+  <div class="gal-stage reveal">
+    <figure class="gal-card gal-a">
+      <img src="assets/coupe1.png" alt="Slick back avec fondu mid" loading="lazy" />
+      <span class="badge"><span class="pole"></span> N° 01 · Slick back</span>
+      <figcaption class="caption">
+        <span class="ttl">Slick back / mid&nbsp;fade</span>
+        <span class="meta">MAI 2025</span>
+      </figcaption>
+    </figure>
+
+    <figure class="gal-card gal-b">
+      <img src="assets/coupe2.png" alt="Boucles texturisées avec côtés courts" loading="lazy" />
+      <span class="badge"><span class="pole"></span> N° 02 · Curly top</span>
+      <figcaption class="caption">
+        <span class="ttl">Curly top / taper</span>
+        <span class="meta">AVR 2025</span>
+      </figcaption>
+    </figure>
+
+    <span class="gal-flag"><span class="pole"></span> Fait main · Angleur</span>
+
+    <figure class="gal-card gal-c">
+      <img src="assets/coupe3.png" alt="Coupe texturée avec fondu bas" loading="lazy" />
+      <span class="badge"><span class="pole"></span> N° 03 · Textured</span>
+      <figcaption class="caption">
+        <span class="ttl">Textured / low&nbsp;fade</span>
+        <span class="meta">MAR 2025</span>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section id="contact" class="contact">
+  <div class="wrap reveal">
+    <div class="head">
+      <div>
+        <span class="eyebrow"><span class="pole"></span> 03 — Contact</span>
+        <h2 class="section-title">Passez<br/>nous <span class="it">voir.</span></h2>
+      </div>
+      <div class="right">Sur rendez-vous ou en walk-in, selon la disponibilité du fauteuil.</div>
+    </div>
+
+    <div class="grid">
+      <div class="info-card">
+        <div class="pole-strip"></div>
+        <div>
+          <div class="super">L'adresse</div>
+          <h3 style="margin-top:14px">Rue Vaudrée<br/>247<span class="it">.</span></h3>
+        </div>
+        <p class="lead">Studio M&amp;M Barber — au cœur d'Angleur, à deux pas du centre de Liège. Parking aisé devant la boutique.</p>
+
+        <div class="info-rows">
+          <div class="row">
+            <div class="k">Code postal</div>
+            <div class="v">4031 Liège<br/>Belgique</div>
+          </div>
+          <div class="row">
+            <div class="k">Téléphone</div>
+            <div class="v">04 247 44 53</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="book-card">
+        <div>
+          <div class="super">Horaires</div>
+          <h3 style="margin-top:12px">Cette <span class="it">semaine.</span></h3>
+        </div>
+
+        <div class="hours">
+          <div class="h-row closed"><span class="day">Lundi</span><span class="time">Fermé</span></div>
+          <div class="h-row today"><span class="day">Mardi</span><span class="time">09:00 — 18:30</span></div>
+          <div class="h-row"><span class="day">Mercredi</span><span class="time">09:00 — 18:30</span></div>
+          <div class="h-row"><span class="day">Jeudi</span><span class="time">09:00 — 18:30</span></div>
+          <div class="h-row"><span class="day">Vendredi</span><span class="time">09:00 — 19:00</span></div>
+          <div class="h-row"><span class="day">Samedi</span><span class="time">08:30 — 17:00</span></div>
+          <div class="h-row closed"><span class="day">Dimanche</span><span class="time">Fermé</span></div>
+        </div>
+
+        <a href="#contact" class="book-btn" aria-label="Réserver sur Planity">
+          <span>Réserver sur Planity</span>
+          <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="brand-mini">
+    <span class="logo"><img src="assets/logo.png" alt="" /></span>
+    <span class="name">M&amp;M Barber © 2026</span>
+  </div>
+  <div class="meta">
+    <span>Rue Vaudrée 247 · 4031 Liège</span>
+    <span>04 247 44 53</span>
+  </div>
+</footer>
+
+<script>
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting){
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  }, {threshold:0.12, rootMargin:"0px 0px -8% 0px"});
+  document.querySelectorAll('.reveal, .reveal-stagger').forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
